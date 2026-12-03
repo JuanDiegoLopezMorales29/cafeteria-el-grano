@@ -60,6 +60,8 @@ public class Producto {
         this.stock = stock;
     }
 
+    static final int CANTIDAD_CON_DESCUENTO = 10;
+
     /** Registra una venta: descuenta unidades del stock y devuelve el total a cobrar. */
     public int vender(int cantidad) {
         validarCantidad(cantidad);
@@ -68,7 +70,11 @@ public class Producto {
                     "Stock insuficiente de " + nombre + ": hay " + stock + ", se pidieron " + cantidad);
         }
         stock -= cantidad;
-        return cantidad * precio;
+        int total = cantidad * precio;
+        if (cantidad >= CANTIDAD_CON_DESCUENTO) {
+            total -= total / 10;
+        }
+        return total;
     }
 
     /** Suma unidades al stock (llegó mercancía). */
