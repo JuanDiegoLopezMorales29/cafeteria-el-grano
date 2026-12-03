@@ -2,6 +2,7 @@ package co.cue.cafeteria.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -142,5 +143,29 @@ class CafeteriaApiTest {
                 .expectStatus().isNoContent();
         cliente.get().uri("/api/productos/{id}", sinVentas).exchange()
                 .expectStatus().isNotFound();
+    }
+
+    @Test
+    void elRangoDePrecioIncluyeElCafeAmericano() {
+        cliente.get().uri("/api/productos/rango?min={min}&max={max}", 3500, 3500).exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$[*].nombre").value(List.class, nombres -> assertThat(nombres).contains("Café americano"));
+    }
+
+    @Test
+    void elRangoInvertidoResponde400() {
+        cliente.get().uri("/api/productos/rango?min={min}&max={max}", 5000, 3000).exchange()
+                .expectStatus().isBadRequest()
+                .expectBody()
+                .jsonPath("$.detail").isEqualTo("El precio mínimo no puede ser mayor que el máximo");
+    }
+
+    @Test
+    void elResumenTieneAlMenosElMenuInicial() {
+        cliente.get().uri("/api/productos/resumen").exchange()
+                .expectStatus().isOk()
+                .expectBody()
+                .jsonPath("$.productos").value(Integer.class, n -> assertThat(n).isGreaterThanOrEqualTo(6));
     }
 }
