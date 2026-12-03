@@ -63,4 +63,9 @@ public class ProductoController {
     public List<ProductoRespuesta> rango(@RequestParam int min, @RequestParam int max) {
         return servicio.porRangoDePrecio(min, max).stream().map(ProductoRespuesta::de).toList();
     }
+
+    @GetMapping("/resumen")
+    public ResumenInventario resumen() {
+        return servicio.resumen();
+    }
 }
