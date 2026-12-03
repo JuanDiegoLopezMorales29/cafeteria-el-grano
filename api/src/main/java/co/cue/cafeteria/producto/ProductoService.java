@@ -63,4 +63,11 @@ public class ProductoService {
         }
         productos.delete(producto);
     }
+
+    public List<Producto> porRangoDePrecio(int min, int max) {
+        if (min > max) {
+            throw new IllegalArgumentException("El precio mínimo no puede ser mayor que el máximo");
+        }
+        return productos.findByPrecioBetweenOrderByPrecio(min, max);
+    }
 }

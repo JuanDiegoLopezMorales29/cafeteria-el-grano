@@ -58,4 +58,9 @@ public class ProductoController {
     public void eliminar(@PathVariable Long id) {
         servicio.eliminar(id);
     }
+
+    @GetMapping("/rango")
+    public List<ProductoRespuesta> rango(@RequestParam int min, @RequestParam int max) {
+        return servicio.porRangoDePrecio(min, max).stream().map(ProductoRespuesta::de).toList();
+    }
 }
